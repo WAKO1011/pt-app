@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- ─── PWA / iPhone ホーム画面追加 設定 ─────────────────── -->
+
+    <!-- iPhoneでホーム画面に追加したとき「アプリ」として動作させる -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+
+    <!-- ステータスバーの色：black-translucent でコンテンツをフル画面に -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- ホーム画面のアイコン下に表示されるアプリ名 -->
+    <meta name="apple-mobile-web-app-title" content="PT Care" />
+
+    <!-- iPhone ホーム画面アイコン（各サイズ） -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/icon-152.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="/icon-120.png" />
+
+    <!-- スプラッシュスクリーン（iPhone 各機種対応） -->
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)"
+      href="/splash-390x844.png"
+    />
+
+    <!-- ─── Android / 汎用 PWA 設定 ─────────────────────────── -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <!-- ─── ビューポート（ノッチ・Dynamic Island対応） ────────── -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+
+    <!-- ─── SEO / OGP ──────────────────────────────────────── -->
+    <title>PT Care — セルフケア統合アプリ</title>
+    <meta name="description" content="理学療法士と患者をつなぐセルフケア統合プラットフォーム。痛みログ・可動域記録・オンライン相談・ECストアを1つのアプリで。" />
+    <meta property="og:title" content="PT Care" />
+    <meta property="og:description" content="理学療法士と患者をつなぐセルフケア統合プラットフォーム" />
+    <meta property="og:type" content="website" />
+
+    <!-- ─── ファビコン ────────────────────────────────────────── -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <style>
+      /* Safe area（ノッチ・ホームバー）への対応 */
+      :root {
+        --sat: env(safe-area-inset-top);
+        --sab: env(safe-area-inset-bottom);
+        --sal: env(safe-area-inset-left);
+        --sar: env(safe-area-inset-right);
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body, #root {
+        height: 100%;
+        /* ノッチ・Dynamic Island の下まで背景を延ばす */
+        padding-top: var(--sat);
+        padding-bottom: var(--sab);
+      }
+      body {
+        background: #f8fafc;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        /* iOS のバウンススクロール無効化（アプリらしく見せる） */
+        overscroll-behavior: none;
+      }
+      /* スクロールバーを非表示（モバイルネイティブ感） */
+      ::-webkit-scrollbar { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
